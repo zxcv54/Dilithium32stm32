@@ -164,9 +164,9 @@ test/test_speed5aes: test/test_speed.c test/speed_print.c test/speed_print.h \
 test/test_mul: test/test_mul.c randombytes.c $(KECCAK_SOURCES) $(KECCAK_HEADERS)
 	$(CC) $(CFLAGS) -UDBENCH -o $@ $< randombytes.c $(KECCAK_SOURCES)
 
-PQCgenKAT_sign: PQCgenKAT_sign.c rng.c rng.h $(KECCAK_SOURCES) \
+main: main.c rng.c rng.h test_sign.c test_sign.h $(KECCAK_SOURCES) \
   $(KECCAK_HEADERS)
-	$(CC) $(NISTFLAGS) -o $@ $< rng.c $(KECCAK_SOURCES) $(LDFLAGS) -lcrypto
+	$(CC) $(NISTFLAGS) -o $@ $< rng.c test_sign.c $(KECCAK_SOURCES) $(LDFLAGS) 
 
 PQCgenKAT_sign2: PQCgenKAT_sign.c rng.c rng.h $(KECCAK_SOURCES) \
   $(KECCAK_HEADERS)

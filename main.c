@@ -1,18 +1,18 @@
-#include "stm32f4xx_hal.h"
+#include <stdio.h>
 #include "test_sign.h"
-
-volatile int g_ret;
-volatile test_result_t g_result;
-
-void SystemClock_Config(void);
 
 int main(void)
 {
-    HAL_Init();
-    SystemClock_Config();
+    int ret;
+    test_result_t result;
 
-    g_ret = run_random_keygen_sign_5000((test_result_t *)&g_result);
+    ret = run_random_keygen_sign_5000(&result);
 
-    while (1) {
-    }
+    printf("run_random_keygen_sign_5000 return: %d\n", ret);
+    printf("keygen_success = %u\n", result.keygen_success);
+    printf("keygen_fail    = %u\n", result.keygen_fail);
+    printf("sign_success   = %u\n", result.sign_success);
+    printf("sign_fail      = %u\n", result.sign_fail);
+  
+    return 0;
 }
